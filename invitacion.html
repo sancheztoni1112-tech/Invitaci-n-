@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3e3426">
+  <title>Los XV años de María Fernanda</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #702b3d;
+      --rose: #a94e57;
+      --blush: #f0dfc5;
+      --gold: #b48b48;
+      --ink: #352c25;
+      --forest: #354b3c;
+      --paper: #fffaf0;
+    }
+
+    * {
+      box-sizing: border-box; 
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0; 
+      padding: 42px 16px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(255, 238, 198, 0.75), transparent 30%),
+        radial-gradient(ellipse at 92% 84%, rgba(91, 60, 39, 0.34), transparent 33%),
+        repeating-linear-gradient(2deg, #d9c4a0 0, #d9c4a0 1px, #d2b992 1px, #d2b992 3px);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .invitation {
+      position: relative;
+      width: min(100%, 700px);
+      padding: 58px 52px 48px;
+      overflow: hidden;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, 0.95), transparent 65%),
+        radial-gradient(ellipse at 100% 100%, rgba(240, 223, 197, 0.44), transparent 45%),
+        repeating-linear-gradient(0deg, rgba(116, 87, 48, 0.03) 0, rgba(116, 87, 48, 0.03) 1px, transparent 1px, transparent 4px),
+        var(--paper);
+      border: 1px solid var(--gold);
+      outline: 1px solid rgba(170, 133, 72, 0.38);
+      outline-offset: -9px;
+      box-shadow: 0 24px 70px rgba(45, 35, 23, 0.36), 0 0 0 8px rgba(255, 250, 240, 0.28);
+    }
+
+    body:not(.invitation-open) .invitation {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+    }
+
+    body.invitation-open .invitation {
+      animation: reveal-invitation 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    }
+
+    @keyframes reveal-invitation {
+      from { visibility: hidden; opacity: 0; transform: translateY(28px) scale(0.98); }
+      to { visibility: visible; opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .invitation::before,
+    .invitation::after {
+      position: absolute;
+      width: 145px;
+      height: 145px;
+      content: "";
+      border: 1px solid rgba(170, 133, 72, 0.5);
+      border-radius: 50%;
+    }
+
+    .invitation::before {
+      top: -102px;
+      left: -88px;
+      box-shadow: 16px 16px 0 -7px rgba(170, 133, 72, 0.2);
+    }
+
+    .invitation::after {
+      right: -88px;
+      bottom: -102px;
+      box-shadow: -16px -16px 0 -7px rgba(170, 133, 72, 0.2);
+    }
+
+    .eyebrow {
+      margin: 0 0 17px;
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .rose-emblem {
+      position: relative;
+      width: 76px;
+      height: 92px;
+      margin: 0 auto 15px;
+      border: 1px solid rgba(170, 133, 72, 0.72);
+      border-radius: 48% 48% 10px 10px;
+      background: linear-gradient(90deg, transparent 47%, rgba(170, 133, 72, 0.3) 49%, transparent 52%);
+    }
+
+    .rose-emblem::before {
+      position: absolute;
+      top: 17px;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      content: "";
+      background: radial-gradient(circle at 50% 50%, #f2c56b 0 13%, #a63844 15% 48%, #6b2738 50% 65%, transparent 67%);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 1px 3px rgba(58, 31, 23, 0.3));
+    }
+
+    .rose-emblem::after {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      height: 1px;
+      content: "";
+      background: rgba(170, 133, 72, 0.55);
+      box-shadow: 0 4px 0 rgba(170, 133, 72, 0.3);
+    }
+
+    .opening-screen {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 25%, rgba(170, 133, 72, 0.2), transparent 48%),
+        linear-gradient(145deg, #302a20, #514333 55%, #302a20);
+      transition: opacity 850ms ease, visibility 850ms ease;
+    }
+
+    .opening-card {
+      width: min(100%, 430px);
+      padding: 42px 30px 38px;
+      text-align: center;
+      color: var(--paper);
+      border: 1px solid rgba(222, 190, 129, 0.78);
+      outline: 1px solid rgba(222, 190, 129, 0.32);
+      outline-offset: -8px;
+      background: rgba(248, 242, 231, 0.06);
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.28);
+      animation: card-arrive 900ms ease both;
+    }
+
+    @keyframes card-arrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .opening-card .rose-emblem {
+      margin-bottom: 22px;
+    }
+
+    .opening-card .eyebrow {
+      color: #dec080;
+    }
+
+    .opening-card h1 {
+      margin: 0 0 12px;
+      color: var(--paper);
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      font-weight: 400;
+    }
+
+    .opening-card p:not(.eyebrow) {
+      margin: 0 0 25px;
+      color: #e8dcc5;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .open-button {
+      padding: 13px 25px;
+      color: #302a20;
+      cursor: pointer;
+      background: #e2c486;
+      border: 1px solid #f1dba9;
+      font: 600 0.75rem Arial, sans-serif;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .open-button:hover {
+      background: #f0d9a8;
+      transform: translateY(-2px);
+    }
+
+    .open-button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+
+    body.invitation-open .opening-screen {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .name {
+      margin: 0;
+      color: var(--wine);
+      font-size: clamp(2.6rem, 10vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .event-date {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 13px;
+      color: var(--wine);
+      background: rgba(180, 139, 72, 0.1);
+      border: 1px solid rgba(180, 139, 72, 0.4);
+      font-size: 1.08rem;
+      letter-spacing: 0.035em;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: min(100%, 430px);
+      height: clamp(245px, 67vw, 390px);
+      margin: 28px auto;
+      padding: 8px;
+      background: linear-gradient(135deg, #d8bb7a, #fff2ce 48%, #9a7138);
+      box-shadow: 0 12px 30px rgba(55, 39, 24, 0.2);
+    }
+
+    .hero-photo-frame::after {
+      position: absolute;
+      inset: 4px;
+      content: "";
+      border: 1px solid rgba(255, 250, 240, 0.75);
+      pointer-events: none;
+    }
+
+    .hero-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+
+    .age {
+      display: block;
+      margin: 3px 0 12px;
+      color: var(--rose);
+      font-size: clamp(4.5rem, 17vw, 7rem);
+      line-height: 1;
+    }
+
+    .rule {
+      width: 74px;
+      height: 1px;
+      margin: 23px auto;
+      background: var(--gold);
+    }
+
+    .message {
+      max-width: 410px;
+      margin: 0 auto;
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .event-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .event-card {
+      position: relative;
+      padding: 23px 15px 25px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffdf7, #f3e8d5);
+      border: 1px solid rgba(180, 139, 72, 0.68);
+      box-shadow: 0 8px 20px rgba(55, 39, 24, 0.08);
+    }
+
+    .event-card::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      content: "";
+      background: linear-gradient(90deg, var(--forest), var(--gold), var(--wine));
+    }
+
+    .event-card h2 {
+      margin: 2px 0 14px;
+      color: var(--forest);
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .event-card .detail-label {
+      margin-top: 13px;
+    }
+
+    .event-card .detail-value {
+      font-size: 1rem;
+    }
+
+    .family {
+      margin: 34px 0;
+      padding: 25px 20px;
+      background: linear-gradient(135deg, rgba(53, 75, 60, 0.08), rgba(180, 139, 72, 0.11));
+      border-top: 1px solid rgba(180, 139, 72, 0.55);
+      border-bottom: 1px solid rgba(180, 139, 72, 0.55);
+    }
+
+    .family-title {
+      margin: 0 0 21px;
+      color: var(--wine);
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .family-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .family-group h3 {
+      margin: 0 0 9px;
+      color: var(--forest);
+      font-family: Arial, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .family-group p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .carousel-section {
+      margin: 30px 0;
+    }
+
+    .carousel-title {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .carousel {
+      position: relative;
+      height: clamp(240px, 58vw, 380px);
+      overflow: hidden;
+      background: #2f2a22;
+      border: 1px solid var(--gold);
+      outline: 1px solid rgba(170, 133, 72, 0.36);
+      outline-offset: 4px;
+    }
+
+    .carousel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .carousel img.is-active {
+      opacity: 1;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      right: 0;
+      bottom: 12px;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      cursor: pointer;
+      background: rgba(248, 242, 231, 0.65);
+      border: 1px solid white;
+      border-radius: 50%;
+    }
+
+    .carousel-dot.is-active {
+      background: white;
+      transform: scale(1.25);
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      color: var(--wine);
+      font-size: 1.12rem;
+      line-height: 1.5;
+    }
+
+    .closing {
+      margin: 22px 0 0;
+      color: var(--wine);
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .signature {
+      display: block;
+      margin-top: 8px;
+      color: var(--wine);
+      font-size: 1.45rem;
+      font-style: normal;
+    }
+
+    .rsvp {
+      margin: 38px 0 7px;
+      padding: 12px 0;
+    }
+
+    .rsvp p {
+      margin: 0 0 17px;
+      color: var(--ink);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .rsvp-button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      color: var(--paper);
+      background: linear-gradient(135deg, var(--rose), var(--wine));
+      border: 1px solid var(--gold);
+      box-shadow: 0 3px 0 #48202d;
+      font: 600 0.7rem Arial, sans-serif;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .rsvp-button::before {
+      content: "✦";
+      color: #f0d39a;
+      font-size: 0.9rem;
+    }
+
+    .rsvp-button:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 1px 0 #48202d;
+      transform: translateY(2px);
+    }
+
+    .rsvp-button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 460px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .invitation {
+        padding: 48px 25px 38px;
+      }
+
+      .detail-value {
+        font-size: 1rem;
+      }
+
+      .event-details {
+        grid-template-columns: 1fr;
+      }
+
+      .family-groups {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="opening-screen" aria-label="Abrir invitación">
+    <div class="opening-card">
+      <div class="rose-emblem" aria-hidden="true"></div>
+      <p class="eyebrow">Una invitación encantada</p>
+      <h1>María Fernanda</h1>
+      <p>Te invita a compartir una noche mágica<br>en la celebración de sus XV años.</p>
+      <button class="open-button" id="open-invitation" type="button">Abrir invitación</button>
+    </div>
+  </section>
+
+  <main class="invitation" aria-hidden="true">
+    <div class="rose-emblem" aria-hidden="true"></div>
+    <p class="eyebrow">Una noche para recordar</p>
+    <h1 class="name">María Fernanda</h1>
+    <p class="eyebrow">celebra sus quince años</p>
+    <span class="age" aria-label="15 años">XV</span>
+    <p class="message">Una rosa encantada, un baile inolvidable<br>y una noche para vivir nuestro propio cuento.</p>
+
+    <figure class="hero-photo-frame">
+      <img class="hero-photo" src="1.1.jpeg" alt="María Fernanda de pequeña" fetchpriority="high">
+    </figure>
+
+    <div class="rule" aria-hidden="true"></div>
+    <p class="message">
+      Con mucha alegría, quiero invitarte a celebrar conmigo un día muy especial.
+      Me encantaría compartir esta noche inolvidable contigo.
+    </p>
+
+    <section class="event-details" aria-label="Horario y lugares">
+      <article class="event-card">
+        <h2>Misa</h2>
+        <span class="detail-label">Hora</span>
+        <span class="detail-value">12:00 p. m. (mediodía)</span>
+        <span class="detail-label">Lugar</span>
+        <span class="detail-value">Parroquia de San Antonio de Padua</span>
+      </article>
+      <article class="event-card">
+        <h2>Recepción</h2>
+        <span class="detail-label">Hora</span>
+        <span class="detail-value">3:00 p. m.</span>
+        <span class="detail-label">Lugar</span>
+        <span class="detail-value">Salón El Ángel<br>Salida a Abasolo</span>
+      </article>
+      <p class="event-date"><strong>19 de diciembre de 2026</strong></p>
+    </section>
+
+    <section class="family" aria-label="Padres y padrinos">
+      <h2 class="family-title">Acompañada de personas muy especiales</h2>
+      <div class="family-groups">
+        <div class="family-group">
+          <h3>Con sus padres</h3>
+          <p>Rosa Elba Catillo Vázquez<br>Ramón Cisneros Rodríguez</p>
+        </div>
+        <div class="family-group">
+          <h3>Junto a sus padrinos</h3>
+          <p>Víctor Hugo Herrare Partida<br>María Guadalupe Chagoya Herrera</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="closing">
+      ¡Te espero para celebrar juntos!
+      <span class="signature">María Fernanda Cisneros Catillo</span>
+    </p>
+
+    <section class="carousel-section" aria-label="Más fotos de la celebración">
+      <h2 class="carousel-title">Será una noche inolvidable</h2>
+      <div class="carousel" data-carousel>
+        <img class="is-active" src="2.1.jpeg" alt="María Fernanda en sus quince años" loading="lazy">
+        <img src="2.3.jpeg" alt="Retrato de María Fernanda" loading="lazy">
+        <div class="carousel-dots" aria-label="Seleccionar foto">
+          <button class="carousel-dot is-active" type="button" aria-label="Mostrar foto 1" aria-pressed="true"></button>
+          <button class="carousel-dot" type="button" aria-label="Mostrar foto 2" aria-pressed="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp" aria-label="Confirmación de asistencia">
+      <p>Nos encantará contar contigo.<br>Confirma tu asistencia por WhatsApp.</p>
+      <a class="rsvp-button" href="https://wa.me/524623344194?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Mar%C3%ADa%20Fernanda%20Cisneros%20Catillo." target="_blank" rel="noopener noreferrer">
+        Confirmar asistencia
+      </a>
+    </section>
+  </main>
+  <script>
+    document.getElementById("open-invitation").addEventListener("click", () => {
+      document.body.classList.add("invitation-open");
+      document.querySelector(".invitation").setAttribute("aria-hidden", "false");
+      document.querySelector(".opening-screen").setAttribute("aria-hidden", "true");
+      window.setTimeout(() => {
+        document.querySelector(".opening-screen").remove();
+      }, 900);
+    });
+
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const photos = Array.from(carousel.querySelectorAll("img"));
+      const dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
+      let activeIndex = 0;
+
+      const showPhoto = (index) => {
+        photos[activeIndex].classList.remove("is-active");
+        dots[activeIndex].classList.remove("is-active");
+        dots[activeIndex].setAttribute("aria-pressed", "false");
+        activeIndex = index;
+        photos[activeIndex].classList.add("is-active");
+        dots[activeIndex].classList.add("is-active");
+        dots[activeIndex].setAttribute("aria-pressed", "true");
+      };
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => showPhoto(index));
+      });
+
+      window.setInterval(() => {
+        showPhoto((activeIndex + 1) % photos.length);
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
